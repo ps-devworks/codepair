@@ -1184,7 +1184,16 @@ async def spa(request):
     if request.url.path.startswith("/api/"):
         return err(404, "not found")
     index = os.path.join(DIST, "index.html")
-    return FileResponse(index) if os.path.exists(index) else err(404, "frontend not built")
+    if not os.path.exists(index):
+        return err(404, "frontend not built")
+    # stamp asset URLs with their modification time so a rebuilt frontend is
+    # picked up immediately, while unchanged files stay cached
+    html = open(index, encoding="utf-8").read()
+    for name in ("app.js", "app.css"):
+        f = os.path.join(DIST, "assets", name)
+        if os.path.exists(f):
+            html = html.replace(f"/assets/{name}", f"/assets/{name}?v={int(os.path.getmtime(f))}")
+    return Response(html, media_type="text/html", headers={"Cache-Control": "no-cache"})
 
 
 async def http_error(request, exc):
@@ -1215,7 +1224,8 @@ class SecurityHeaders(BaseHTTPMiddleware):
         if request.url.path.startswith("/api/"):
             h.setdefault("Cache-Control", "no-store")
         elif request.url.path.startswith("/assets/"):
-            h.setdefault("Cache-Control", "public, max-age=3600")
+            # index.html adds ?v=<mtime>, so a new build gets a new URL
+            h.setdefault("Cache-Control", "public, max-age=31536000, immutable" if request.url.query else "no-cache")
         return resp
 
 

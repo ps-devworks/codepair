@@ -100,6 +100,7 @@ def test_security_headers_and_limits(cl):
     for k in ("x-content-type-options", "x-frame-options", "content-security-policy", "referrer-policy"):
         assert k in r.headers
     assert cl.get("/api/stats").headers["cache-control"] == "no-store"
+    assert r.headers["cache-control"] == "no-cache" and "/assets/app.js?v=" in r.text      # new builds show up at once
     big = b'{"username": "' + b"a" * (A.MAX_BODY + 10) + b'"}'
     assert cl.post("/api/auth/login", content=big, headers={"content-type": "application/json"}).status_code == 413
     h, _ = user(cl, "roomhog")

@@ -3,7 +3,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { createRequire } from "node:module";
-import { fileURLToPath } from "node:url";
+import { fileURLToPath, pathToFileURL } from "node:url";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 // Prefer local node_modules (npm install); fall back to globally installed packages.
@@ -14,9 +14,11 @@ function resolvePkg(name) {
   for (const p of nodePaths) if (fs.existsSync(path.join(p, name, "package.json"))) return path.join(p, name);
   throw new Error(`cannot find package ${name}; run npm install`);
 }
-const esbuild = await import(path.join(resolvePkg("esbuild"), "lib", "main.js")).then(m => m.default ?? m);
+// import() needs file:// URLs: a bare C:\ path is rejected on Windows
+const load = (...p) => import(pathToFileURL(path.join(...p)).href);
+const esbuild = await load(resolvePkg("esbuild"), "lib", "main.js").then(m => m.default ?? m);
 const twDir = resolvePkg("tailwindcss");
-const { compile } = await import(path.join(twDir, "dist", "lib.mjs"));
+const { compile } = await load(twDir, "dist", "lib.mjs");
 
 const out = path.join(here, "dist");
 fs.mkdirSync(path.join(out, "assets"), { recursive: true });

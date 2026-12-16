@@ -37,7 +37,7 @@ All numbers come from `python bench/benchmark.py` (raw output in `bench/results.
 | Plagiarism: disguised copies caught | **100%** for every disguise (see below) |
 | Plagiarism: false positives on independent solutions | **0 / 12** pairs |
 
-About 50 ms of the sync latency is the server's 100 ms check interval for new edits.
+About 50 ms of the sync latency is the server's 100 ms check interval for new edits. A push-based notifier would lower it; it is fast enough that typing feels live.
 
 ### Problem bank checks
 
@@ -45,7 +45,7 @@ A wrong reference solution would mark correct answers wrong, so every problem is
 
 1. **Brute-force cross-check.** Each problem has an obviously-correct slow solution next to the fast reference. They must agree on 300 random small inputs. The pytest suite repeats this with 120 inputs per problem.
 2. **Fair time limits.** The reference is submitted as an ordinary Python program, the slowest language, and must pass all 14 tests in the sandbox with room to spare.
-3. **Tests that bite.** For 15 problems where a tempting slow approach exists, that approach is submitted too and must fail with TLE or MLE on the large hidden tests. A push-based notifier would lower it; it is fast enough that typing feels live.
+3. **Tests that bite.** For 15 problems where a tempting slow approach exists, that approach is submitted too and must fail with TLE or MLE on the large hidden tests.
 
 ### Plagiarism check vs plain text diff
 

@@ -1,0 +1,8 @@
+services:
+  codepair:
+    build: .
+    ports: ["8000:8000"]
+    privileged: true          # the code sandbox creates Linux namespaces
+    environment:
+      CODEPAIR_SECRET: change-me-to-a-long-random-string
+    volumes: ["./data:/data"]

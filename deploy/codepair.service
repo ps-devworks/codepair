@@ -1,0 +1,17 @@
+[Unit]
+Description=CodePair
+After=network.target
+
+[Service]
+# Root is needed to create the Linux namespaces the code sandbox uses; untrusted
+# code itself runs as `nobody` inside them. The web port only listens on
+# localhost: Caddy is the public face.
+EnvironmentFile=/etc/codepair.env
+WorkingDirectory=/opt/codepair/backend
+ExecStart=/opt/codepair/venv/bin/uvicorn codepair.app:app --host 127.0.0.1 --port 8000 --proxy-headers --forwarded-allow-ips 127.0.0.1 --timeout-graceful-shutdown 5
+Restart=always
+RestartSec=2
+LimitNOFILE=65536
+
+[Install]
+WantedBy=multi-user.target

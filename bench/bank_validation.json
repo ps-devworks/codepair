@@ -1,0 +1,345 @@
+{
+ "anagram-check": {
+  "verdict": "AC",
+  "passed": "14/14",
+  "slowest_ms": 28,
+  "limit_ms": 2000,
+  "headroom": 71.4,
+  "testgen_s": 0.27
+ },
+ "stock-profit": {
+  "verdict": "AC",
+  "passed": "14/14",
+  "slowest_ms": 51,
+  "limit_ms": 2000,
+  "headroom": 39.2,
+  "testgen_s": 0.26,
+  "naive": "MLE 12/14"
+ },
+ "binary-search": {
+  "verdict": "AC",
+  "passed": "14/14",
+  "slowest_ms": 235,
+  "limit_ms": 2000,
+  "headroom": 8.5,
+  "testgen_s": 0.9,
+  "naive": "TLE 12/14"
+ },
+ "first-unique": {
+  "verdict": "AC",
+  "passed": "14/14",
+  "slowest_ms": 27,
+  "limit_ms": 2000,
+  "headroom": 74.1,
+  "testgen_s": 0.1,
+  "naive": "TLE 12/14"
+ },
+ "majority-element": {
+  "verdict": "AC",
+  "passed": "14/14",
+  "slowest_ms": 55,
+  "limit_ms": 2000,
+  "headroom": 36.4,
+  "testgen_s": 0.32
+ },
+ "max-subarray": {
+  "verdict": "AC",
+  "passed": "14/14",
+  "slowest_ms": 49,
+  "limit_ms": 1000,
+  "headroom": 20.4,
+  "testgen_s": 0.21,
+  "naive": "TLE 12/14"
+ },
+ "merge-sorted": {
+  "verdict": "AC",
+  "passed": "14/14",
+  "slowest_ms": 154,
+  "limit_ms": 2000,
+  "headroom": 13.0,
+  "testgen_s": 1.02
+ },
+ "missing-number": {
+  "verdict": "AC",
+  "passed": "14/14",
+  "slowest_ms": 46,
+  "limit_ms": 2000,
+  "headroom": 43.5,
+  "testgen_s": 0.23
+ },
+ "pair-sum": {
+  "verdict": "AC",
+  "passed": "14/14",
+  "slowest_ms": 104,
+  "limit_ms": 2000,
+  "headroom": 19.2,
+  "testgen_s": 0.36,
+  "naive": "TLE 12/14"
+ },
+ "range-sum": {
+  "verdict": "AC",
+  "passed": "14/14",
+  "slowest_ms": 196,
+  "limit_ms": 2000,
+  "headroom": 10.2,
+  "testgen_s": 0.9,
+  "naive": "TLE 12/14"
+ },
+ "rotate-array": {
+  "verdict": "AC",
+  "passed": "14/14",
+  "slowest_ms": 68,
+  "limit_ms": 2000,
+  "headroom": 29.4,
+  "testgen_s": 0.24
+ },
+ "second-largest": {
+  "verdict": "AC",
+  "passed": "14/14",
+  "slowest_ms": 116,
+  "limit_ms": 2000,
+  "headroom": 17.2,
+  "testgen_s": 0.37
+ },
+ "valid-brackets": {
+  "verdict": "AC",
+  "passed": "14/14",
+  "slowest_ms": 15,
+  "limit_ms": 1000,
+  "headroom": 66.7,
+  "testgen_s": 0.08
+ },
+ "valid-palindrome": {
+  "verdict": "AC",
+  "passed": "14/14",
+  "slowest_ms": 39,
+  "limit_ms": 2000,
+  "headroom": 51.3,
+  "testgen_s": 0.14
+ },
+ "coin-change": {
+  "verdict": "AC",
+  "passed": "14/14",
+  "slowest_ms": 32,
+  "limit_ms": 3000,
+  "headroom": 93.8,
+  "testgen_s": 0.01
+ },
+ "connectivity-queries": {
+  "verdict": "AC",
+  "passed": "14/14",
+  "slowest_ms": 257,
+  "limit_ms": 2000,
+  "headroom": 7.8,
+  "testgen_s": 0.79
+ },
+ "count-islands": {
+  "verdict": "AC",
+  "passed": "14/14",
+  "slowest_ms": 501,
+  "limit_ms": 2000,
+  "headroom": 4.0,
+  "testgen_s": 0.87
+ },
+ "course-order": {
+  "verdict": "AC",
+  "passed": "14/14",
+  "slowest_ms": 346,
+  "limit_ms": 2000,
+  "headroom": 5.8,
+  "testgen_s": 1.51
+ },
+ "edit-distance": {
+  "verdict": "AC",
+  "passed": "14/14",
+  "slowest_ms": 138,
+  "limit_ms": 3000,
+  "headroom": 21.7,
+  "testgen_s": 0.25
+ },
+ "grid-paths": {
+  "verdict": "AC",
+  "passed": "14/14",
+  "slowest_ms": 144,
+  "limit_ms": 3000,
+  "headroom": 20.8,
+  "testgen_s": 0.36
+ },
+ "anagram-groups": {
+  "verdict": "AC",
+  "passed": "14/14",
+  "slowest_ms": 86,
+  "limit_ms": 2000,
+  "headroom": 23.3,
+  "testgen_s": 0.74
+ },
+ "house-robber": {
+  "verdict": "AC",
+  "passed": "14/14",
+  "slowest_ms": 52,
+  "limit_ms": 2000,
+  "headroom": 38.5,
+  "testgen_s": 0.24
+ },
+ "longest-consecutive": {
+  "verdict": "AC",
+  "passed": "14/14",
+  "slowest_ms": 91,
+  "limit_ms": 2000,
+  "headroom": 22.0,
+  "testgen_s": 0.36
+ },
+ "longest-unique": {
+  "verdict": "AC",
+  "passed": "14/14",
+  "slowest_ms": 38,
+  "limit_ms": 1000,
+  "headroom": 26.3,
+  "testgen_s": 0.1
+ },
+ "meeting-rooms": {
+  "verdict": "AC",
+  "passed": "14/14",
+  "slowest_ms": 242,
+  "limit_ms": 2000,
+  "headroom": 8.3,
+  "testgen_s": 0.55
+ },
+ "merge-intervals": {
+  "verdict": "AC",
+  "passed": "14/14",
+  "slowest_ms": 126,
+  "limit_ms": 2000,
+  "headroom": 15.9,
+  "testgen_s": 0.44
+ },
+ "next-greater": {
+  "verdict": "AC",
+  "passed": "14/14",
+  "slowest_ms": 88,
+  "limit_ms": 2000,
+  "headroom": 22.7,
+  "testgen_s": 0.33,
+  "naive": "TLE 12/14"
+ },
+ "rotting-oranges": {
+  "verdict": "AC",
+  "passed": "14/14",
+  "slowest_ms": 452,
+  "limit_ms": 3000,
+  "headroom": 6.6,
+  "testgen_s": 0.98
+ },
+ "sliding-window-max": {
+  "verdict": "AC",
+  "passed": "14/14",
+  "slowest_ms": 88,
+  "limit_ms": 2000,
+  "headroom": 22.7,
+  "testgen_s": 0.39,
+  "naive": "TLE 12/14"
+ },
+ "subarray-sum-k": {
+  "verdict": "AC",
+  "passed": "14/14",
+  "slowest_ms": 65,
+  "limit_ms": 2000,
+  "headroom": 30.8,
+  "testgen_s": 0.25,
+  "naive": "TLE 12/14"
+ },
+ "top-k-frequent": {
+  "verdict": "AC",
+  "passed": "14/14",
+  "slowest_ms": 251,
+  "limit_ms": 2000,
+  "headroom": 8.0,
+  "testgen_s": 0.53
+ },
+ "count-inversions": {
+  "verdict": "AC",
+  "passed": "14/14",
+  "slowest_ms": 271,
+  "limit_ms": 3000,
+  "headroom": 11.1,
+  "testgen_s": 0.55,
+  "naive": "TLE 12/14"
+ },
+ "lru-cache": {
+  "verdict": "AC",
+  "passed": "14/14",
+  "slowest_ms": 100,
+  "limit_ms": 2000,
+  "headroom": 20.0,
+  "testgen_s": 0.41
+ },
+ "largest-rectangle": {
+  "verdict": "AC",
+  "passed": "14/14",
+  "slowest_ms": 114,
+  "limit_ms": 2000,
+  "headroom": 17.5,
+  "testgen_s": 0.46,
+  "naive": "TLE 12/14"
+ },
+ "lis": {
+  "verdict": "AC",
+  "passed": "14/14",
+  "slowest_ms": 87,
+  "limit_ms": 2000,
+  "headroom": 23.0,
+  "testgen_s": 0.34,
+  "naive": "TLE 12/14"
+ },
+ "minimum-spanning-tree": {
+  "verdict": "AC",
+  "passed": "14/14",
+  "slowest_ms": 811,
+  "limit_ms": 2000,
+  "headroom": 2.5,
+  "testgen_s": 1.8
+ },
+ "range-update-sum": {
+  "verdict": "AC",
+  "passed": "14/14",
+  "slowest_ms": 357,
+  "limit_ms": 3000,
+  "headroom": 8.4,
+  "testgen_s": 0.86,
+  "naive": "TLE 12/14"
+ },
+ "running-median": {
+  "verdict": "AC",
+  "passed": "14/14",
+  "slowest_ms": 165,
+  "limit_ms": 2000,
+  "headroom": 12.1,
+  "testgen_s": 0.51,
+  "naive": "TLE 12/14"
+ },
+ "shortest-path": {
+  "verdict": "AC",
+  "passed": "14/14",
+  "slowest_ms": 1075,
+  "limit_ms": 3000,
+  "headroom": 2.8,
+  "testgen_s": 2.85
+ },
+ "trapping-rain": {
+  "verdict": "AC",
+  "passed": "14/14",
+  "slowest_ms": 61,
+  "limit_ms": 2000,
+  "headroom": 32.8,
+  "testgen_s": 0.27,
+  "naive": "TLE 12/14"
+ },
+ "word-break-count": {
+  "verdict": "AC",
+  "passed": "14/14",
+  "slowest_ms": 172,
+  "limit_ms": 3000,
+  "headroom": 17.4,
+  "testgen_s": 0.28
+ }
+}

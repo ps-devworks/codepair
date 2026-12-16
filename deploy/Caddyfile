@@ -1,0 +1,19 @@
+{$DOMAIN} {
+	encode gzip
+	header {
+		Strict-Transport-Security "max-age=31536000"
+		-Server
+	}
+	request_body {
+		max_size 4MB
+	}
+	reverse_proxy 127.0.0.1:8000 {
+		flush_interval -1
+	}
+	log {
+		output file /var/log/caddy/codepair.log {
+			roll_size 20mb
+			roll_keep 5
+		}
+	}
+}

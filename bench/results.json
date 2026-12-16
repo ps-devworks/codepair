@@ -1,0 +1,78 @@
+{
+  "plagiarism": {
+    "threshold": 0.6,
+    "independent_pairs": 12,
+    "copies_per_disguise": 36,
+    "detected": {
+      "exact": 1.0,
+      "renamed": 1.0,
+      "comments+blank lines": 1.0,
+      "renamed+comments": 1.0,
+      "pasted into a longer file": 1.0
+    },
+    "mean_score": {
+      "exact": 1.0,
+      "renamed": 1.0,
+      "comments+blank lines": 1.0,
+      "renamed+comments": 1.0,
+      "pasted into a longer file": 1.0
+    },
+    "false_positive_rate": 0.0,
+    "independent_max_score": 0.455,
+    "text_diff_baseline": {
+      "best_threshold": 0.26,
+      "detected": {
+        "exact": 1.0,
+        "renamed": 0.972,
+        "comments+blank lines": 1.0,
+        "renamed+comments": 0.722,
+        "pasted into a longer file": 0.833
+      },
+      "false_positive_rate": 0.0
+    }
+  },
+  "replay": {
+    "sessions": 200,
+    "states_checked": 2400,
+    "mismatches": 0
+  },
+  "judge": {
+    "sandbox_overhead_ms": 93,
+    "full_submission_tests": 14,
+    "submissions_per_min_2_workers": 138.4,
+    "all_accepted": true
+  },
+  "live_sync": {
+    "1": {
+      "rooms": 1,
+      "people": 2,
+      "deliveries": 80,
+      "p50_ms": 57.2,
+      "p95_ms": 104.6
+    },
+    "10": {
+      "rooms": 10,
+      "people": 20,
+      "deliveries": 800,
+      "p50_ms": 58.9,
+      "p95_ms": 110.5
+    },
+    "25": {
+      "rooms": 25,
+      "people": 50,
+      "deliveries": 2000,
+      "p50_ms": 71.0,
+      "p95_ms": 134.3
+    }
+  },
+  "browser_e2e": {
+    "typing_reaches_interviewer_s": 0.18,
+    "remote_cursor": "Arjun Mehta",
+    "run_result_on_both_screens": true,
+    "hint_reaches_candidate": true,
+    "submit_all_tests": "14/14",
+    "duel_matched_same_room": true,
+    "duel_result_both_sides": "You won. Rating 1272 \u2192 1290 (+18)",
+    "console_errors": []
+  }
+}

@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { api, clock, cx, go, me } from "../api";
 import { RoomSession } from "../room";
 import CodeEditor from "../CodeEditor";
+import { stagger } from "../motion";
 
 const VERDICT: Record<string, [string, string]> = {
   AC: ["Accepted", "text-emerald-300 border-emerald-400/30 bg-emerald-400/10"],
@@ -96,11 +97,11 @@ export default function Room({ id }: { id: string }) {
         <a href="#/" className="btn btn-ghost mt-2">Back</a>
       </div>
       <TopBar s={s} left={left} invite={invite} flash={flash} />
-      {ended && <EndBanner d={d} myId={myId} />}
+      {ended && <div className="slide-up"><EndBanner d={d} myId={myId} /></div>}
       {d.mode === "contest" && role === "host" ? <HostContest s={s} /> :
        d.mode === "duel" && role === "spectator" ? <Spectate s={s} lastRun={lastRun} running={running} /> : (
         <div className="grid min-h-0 flex-1 grid-cols-[360px_1fr_340px]">
-          <ProblemPanel s={s} problem={problem} />
+          <div className="slide-right fill min-h-0 overflow-hidden"><ProblemPanel s={s} problem={problem} /></div>
           <div className="flex min-h-0 min-w-0 flex-col border-x border-white/5">
             {d.mode === "contest" && (
               <div className="flex gap-1 border-b border-white/5 px-3 pt-2">
@@ -117,10 +118,10 @@ export default function Room({ id }: { id: string }) {
             <div className="min-h-0 flex-1">{activeEd && <CodeEditor key={activeEd.id} s={s} docId={activeEd.id} />}</div>
             {activeEd && <Console run={lastRun[activeEd.id]} busy={running[activeEd.id]} onRun={run} editable={activeEd.editable} />}
           </div>
-          <SidePanel s={s} staff={staff} flash={flash} now={now} />
+          <div style={{ "--d": "80ms" } as any} className="slide-left fill min-h-0 overflow-hidden"><SidePanel s={s} staff={staff} flash={flash} now={now} /></div>
         </div>
       )}
-      {toast && <div className="fixed bottom-6 left-1/2 z-50 -translate-x-1/2 rounded-full border border-white/10 bg-zinc-900/90 px-4 py-2 text-sm text-zinc-200 shadow-xl backdrop-blur fade-in">{toast}</div>}
+      {toast && <div key={toast} className="toast-in fixed bottom-6 left-1/2 z-50 rounded-full border border-white/10 bg-zinc-900/90 px-4 py-2 text-sm text-zinc-200 shadow-xl backdrop-blur">{toast}</div>}
     </div>
   );
 }
@@ -132,7 +133,7 @@ function JoinScreen({ s }: { s: RoomSession }) {
   const label = { solo: "This is someone's private practice session", interview: "You've been invited to a coding interview", practice: "Join a mock interview", duel: d.status === "waiting" ? "You've been challenged to a duel" : "Watch this duel", contest: "Join this contest" }[d.mode as string];
   return (
     <div className="flex min-h-screen items-center justify-center bg-grid p-6">
-      <div className="card glow w-full max-w-md p-8 text-center fade-in">
+      <div className="card glow pop-in w-full max-w-md p-8 text-center">
         <div className="label">{d.mode}</div>
         <h1 className="mt-2 text-2xl font-semibold text-white">{label}</h1>
         <p className="mt-2 text-sm text-zinc-400">{d.title} · hosted by {host?.name} · {Math.round(d.duration_s / 60)} min</p>
@@ -274,7 +275,7 @@ function Console({ run, busy, onRun, editable }: { run: any; busy?: string; onRu
             <button disabled={!editable || !!busy} className="btn btn-ghost self-start" onClick={() => { onRun("run", input); setTab("result"); }}>Run with this input</button>
           </div>
         ) : !res ? <div className="text-sm text-zinc-600">Run your code to see results here.</div> : (
-          <div className="fade-in">
+          <div key={run?.id} className="slide-up">
             <div className="flex items-center gap-3">
               <span className={cx("rounded-md border px-2 py-0.5 text-sm font-medium", VERDICT[res.verdict]?.[1])}>{VERDICT[res.verdict]?.[0] || res.verdict}</span>
               {res.total > 0 && res.verdict !== "CE" && <span className="text-sm text-zinc-400">{res.passed}/{res.cases.filter((x: any) => x.expected !== "" || x.hidden).length || res.total} tests passed</span>}
@@ -510,8 +511,8 @@ function SimilarityReport({ sim, problems }: { sim: any; problems: any[] }) {
         );
       })}
       {open && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-6 backdrop-blur-sm" onClick={() => setOpen(null)}>
-          <div className="card glow grid max-h-[85vh] w-full max-w-5xl grid-cols-2 gap-4 overflow-auto bg-[#111113] p-5" onClick={(e) => e.stopPropagation()}>
+        <div className="backdrop-in fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-6 backdrop-blur-sm" onClick={() => setOpen(null)}>
+          <div className="card glow pop-in grid max-h-[85vh] w-full max-w-5xl grid-cols-2 gap-4 overflow-auto bg-[#111113] p-5" onClick={(e) => e.stopPropagation()}>
             {[["a", open.user_a, open.code_a, 0], ["b", open.user_b, open.code_b, 2]].map(([k, name, code, off]: any) => (
               <div key={k}><div className="label mb-2">{name}</div>
                 <pre className="font-mono text-[12px] leading-5">{code.split("\n").map((line: string, i: number) => {

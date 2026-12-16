@@ -7,6 +7,7 @@ import Replay from "./pages/Replay";
 import Landing, { AuthPage } from "./pages/Landing";
 import Problems, { NotFound, ProblemPage } from "./pages/Problems";
 import Profile, { Settings } from "./pages/Profile";
+import { useSlidingBar } from "./motion";
 
 function useHash() {
   const [h, setH] = useState(location.hash || "#/");
@@ -32,7 +33,7 @@ function App() {
   else if ((m = hash.match(/^#\/replay\/([\w-]+)/))) page = authed ? <Replay id={m[1]} /> : <AuthPage mode="login" onDone={() => setAuthed(true)} />;
   else if (hash === "#/" || hash === "#" || hash === "") page = authed ? <Lobby /> : <Landing />;
   else page = <NotFound />;
-  return <Shell>{page}</Shell>;
+  return <Shell><div key={hash.split("?")[0]} className="page-enter">{page}</div></Shell>;
 }
 
 function Shell({ children }: { children: any }) {
@@ -41,16 +42,21 @@ function Shell({ children }: { children: any }) {
 
 function Nav() {
   const u = me();
-  const h = location.hash;
-  const link = (href: string, text: string, on: boolean) => (
-    <a href={href} className={cx("rounded-md px-2.5 py-1.5 text-sm transition", on ? "text-white" : "text-zinc-400 hover:text-white")}>{text}</a>
+  const h = location.hash || "#/";
+  const active = h === "#/" || h === "#" ? "play" : h.startsWith("#/problem") ? "problems" : "";
+  const { ref, bar } = useSlidingBar(active);
+  const link = (key: string, href: string, text: string, on: boolean) => (
+    <a data-nav={key} href={href} className={cx("rounded-md px-2.5 py-1.5 text-sm transition-colors duration-300", on ? "text-white" : "text-zinc-400 hover:text-white")}>{text}</a>
   );
   return (
     <div className="sticky top-0 z-40 border-b border-white/5 bg-[#0a0a0a]/80 backdrop-blur">
       <div className="mx-auto flex h-14 max-w-7xl items-center gap-2 px-5 sm:px-8">
         <a href="#/" className="mr-4 flex items-center gap-2 font-mono text-sm text-white"><span className="text-violet-400">&lt;/&gt;</span>CodePair</a>
-        {u && link("#/", "Play", h === "#/" || h === "")}
-        {link("#/problems", "Problems", h.startsWith("#/problem"))}
+        <div ref={ref} className="relative flex h-14 items-center">
+          {u && link("play", "#/", "Play", active === "play")}
+          {link("problems", "#/problems", "Problems", active === "problems")}
+          {bar}
+        </div>
         <div className="ml-auto flex items-center gap-3 text-sm">
           {u ? (
             <>

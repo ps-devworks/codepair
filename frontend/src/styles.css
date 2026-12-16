@@ -17,8 +17,42 @@ body { -webkit-font-smoothing: antialiased; }
 .label { @apply text-[11px] font-medium uppercase tracking-[0.08em] text-zinc-500; }
 .chip { @apply inline-flex items-center gap-1 rounded-md border border-white/10 bg-white/[0.04] px-1.5 py-0.5 text-[11px] text-zinc-300; }
 }
-.fade-in { animation: fade .35s ease both; }
-@keyframes fade { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+/* ---------- motion ---------- */
+:root { --ease-out: cubic-bezier(.16, 1, .3, 1); }
+.fade-in { animation: slide-up .6s var(--ease-out) both; }
+/* "backwards", not "both": a transform kept after the animation would trap position:fixed pop-ups inside the page */
+.page-enter { animation: page-in .55s var(--ease-out) backwards; }
+.slide-up { animation: slide-up .7s var(--ease-out) both; animation-delay: var(--d, 0ms); }
+.slide-left { animation: slide-left .8s var(--ease-out) both; animation-delay: var(--d, 0ms); }
+.slide-right { animation: slide-right .8s var(--ease-out) both; animation-delay: var(--d, 0ms); }
+.pop-in { animation: pop-in .45s var(--ease-out) both; }
+.backdrop-in { animation: backdrop .3s ease both; }
+.toast-in { animation: toast-in .45s var(--ease-out) both; }
+@keyframes page-in { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+@keyframes slide-up { from { opacity: 0; transform: translateY(26px); } to { opacity: 1; transform: none; } }
+@keyframes slide-left { from { opacity: 0; transform: translateX(48px); } to { opacity: 1; transform: none; } }
+@keyframes slide-right { from { opacity: 0; transform: translateX(-48px); } to { opacity: 1; transform: none; } }
+@keyframes pop-in { from { opacity: 0; transform: translateY(24px) scale(.97); } to { opacity: 1; transform: none; } }
+@keyframes backdrop { from { opacity: 0; } to { opacity: 1; } }
+@keyframes toast-in { from { opacity: 0; transform: translate(-50%, 24px); } to { opacity: 1; transform: translate(-50%, 0); } }
+/* scroll reveal: elements slide up the first time they enter the screen */
+.reveal { opacity: 0; transform: translateY(36px); transition: opacity .8s var(--ease-out), transform .9s var(--ease-out); transition-delay: var(--d, 0ms); }
+.reveal.in { opacity: 1; transform: none; }
+/* sliding highlight behind the active tab */
+.seg { position: relative; isolation: isolate; }
+.seg-pill { position: absolute; z-index: -1; top: 2px; bottom: 2px; border-radius: 6px; background: rgb(255 255 255 / .1);
+  transition: left .45s var(--ease-out), width .45s var(--ease-out); }
+.nav-bar { position: absolute; bottom: -1px; height: 2px; border-radius: 2px; background: #a78bfa; box-shadow: 0 0 12px #8b5cf6;
+  transition: left .5s var(--ease-out), width .5s var(--ease-out), opacity .3s; }
+/* marquee of problem names on the landing page */
+.marquee { mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); }
+.marquee-track { display: flex; width: max-content; animation: marquee 50s linear infinite; }
+.marquee:hover .marquee-track { animation-play-state: paused; }
+@keyframes marquee { to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+  .reveal { opacity: 1; transform: none; }
+}
 .glow { box-shadow: 0 0 0 1px rgba(167,139,250,.25), 0 0 40px -10px rgba(139,92,246,.45); }
 .tk-k { color: #c4b5fd; } .tk-s { color: #86efac; } .tk-n { color: #fcd34d; } .tk-c { color: #52525b; font-style: italic; } .tk-f { color: #7dd3fc; }
 .remote-caret { position: relative; display: inline-block; width: 0; height: 22px; vertical-align: top; border-left: 2px solid; margin-left: -1px; }
@@ -27,3 +61,4 @@ body { -webkit-font-smoothing: antialiased; }
 .prose-p strong { @apply font-semibold text-zinc-100; } }
 .scroll-thin::-webkit-scrollbar { width: 8px; height: 8px; } .scroll-thin::-webkit-scrollbar-thumb { background: #27272a; border-radius: 8px; }
 .bg-grid { background-image: radial-gradient(rgba(255,255,255,.06) 1px, transparent 1px); background-size: 22px 22px; }
+.fill > * { height: 100%; }

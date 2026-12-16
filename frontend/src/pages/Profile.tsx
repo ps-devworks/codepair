@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { api, ago, cx, me } from "../api";
 import { DIFF, NotFound } from "./Problems";
+import { Reveal, stagger } from "../motion";
 
 export default function Profile({ username }: { username: string }) {
   const [u, setU] = useState<any>(null);
@@ -11,8 +12,8 @@ export default function Profile({ username }: { username: string }) {
   const isMe = me()?.username === u.username;
   const total = Object.values(u.solved).reduce((a: number, b: any) => a + b, 0) as number;
   return (
-    <div className="mx-auto max-w-6xl px-5 py-10 sm:px-8 fade-in">
-      <div className="flex flex-wrap items-center gap-5">
+    <div className="mx-auto max-w-6xl px-5 py-10 sm:px-8">
+      <div className="slide-right flex flex-wrap items-center gap-5">
         <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-violet-500/20 text-2xl font-semibold text-violet-200">{u.name[0]}</div>
         <div>
           <h1 className="text-3xl font-semibold tracking-tight text-white">{u.name}</h1>
@@ -22,22 +23,22 @@ export default function Profile({ username }: { username: string }) {
       </div>
 
       <div className="mt-8 grid gap-3 sm:grid-cols-4">
-        {[["Rating", u.rating, true], ["Ladder rank", u.rank ? `#${u.rank}` : "–"], ["Duels", u.duels ? `${u.wins}W · ${u.duels - u.wins}L` : "0"], ["Solved", total]].map(([l, v, a]) => (
-          <div key={l as string} className={cx("card px-4 py-3", a && "glow")}><div className="label">{l}</div><div className={cx("mt-1 font-mono text-xl", a ? "text-violet-300" : "text-white")}>{v as any}</div></div>
+        {[["Rating", u.rating, true], ["Ladder rank", u.rank ? `#${u.rank}` : "–"], ["Duels", u.duels ? `${u.wins}W · ${u.duels - u.wins}L` : "0"], ["Solved", total]].map(([l, v, a], i) => (
+          <div key={l as string} style={stagger(i + 1, 70)} className={cx("slide-up card px-4 py-3", a && "glow")}><div className="label">{l}</div><div className={cx("mt-1 font-mono text-xl", a ? "text-violet-300" : "text-white")}>{v as any}</div></div>
         ))}
       </div>
 
       <div className="mt-8 grid gap-8 lg:grid-cols-[1fr_340px]">
         <div className="space-y-8">
-          <section>
+          <section style={stagger(5, 70)} className="slide-up">
             <h2 className="label mb-3">Rating</h2>
             <div className="card p-5"><RatingChart points={u.rating_history} /></div>
           </section>
           <section>
             <h2 className="label mb-3">Recent duels</h2>
             <div className="card divide-y divide-white/5">
-              {u.recent_duels.map((d: any) => (
-                <div key={d.id} className="flex items-center gap-4 px-5 py-3 text-sm">
+              {u.recent_duels.map((d: any, i: number) => (
+                <div key={d.id} style={stagger(i + 7, 45)} className="slide-up flex items-center gap-4 px-5 py-3 text-sm">
                   <span className={cx("w-12 text-xs font-medium", d.result === "won" ? "text-emerald-300" : d.result === "lost" ? "text-rose-300" : "text-zinc-400")}>{d.result}</span>
                   <span className="flex-1 truncate text-zinc-200">vs {d.opponent} <span className="text-zinc-500">· {d.problem}</span></span>
                   <span className={cx("font-mono text-xs", d.delta >= 0 ? "text-emerald-300" : "text-rose-300")}>{d.delta >= 0 ? "+" : ""}{d.delta}</span>
@@ -48,14 +49,14 @@ export default function Profile({ username }: { username: string }) {
             </div>
           </section>
         </div>
-        <aside className="space-y-8">
+        <aside style={{ "--d": "250ms" } as any} className="slide-left space-y-8">
           <section>
             <h2 className="label mb-3">Problems solved</h2>
             <div className="card space-y-4 p-5">
               {Object.keys(u.solved).map((l) => (
                 <div key={l}>
                   <div className="mb-1.5 flex justify-between text-sm"><span className={DIFF[l]}>{l}</span><span className="font-mono text-xs text-zinc-400">{u.solved[l]} / {u.totals[l]}</span></div>
-                  <div className="h-1.5 overflow-hidden rounded-full bg-white/5"><div className={cx("h-full rounded-full", { Easy: "bg-emerald-400", Medium: "bg-amber-400", Hard: "bg-rose-400" }[l])} style={{ width: `${(u.solved[l] / Math.max(1, u.totals[l])) * 100}%` }} /></div>
+                  <div className="h-1.5 overflow-hidden rounded-full bg-white/5"><div className={cx("h-full rounded-full transition-[width] duration-1000 ease-out", { Easy: "bg-emerald-400", Medium: "bg-amber-400", Hard: "bg-rose-400" }[l])} style={{ width: `${(u.solved[l] / Math.max(1, u.totals[l])) * 100}%` }} /></div>
                 </div>
               ))}
             </div>
@@ -102,7 +103,7 @@ export function Settings() {
     catch (x: any) { setMsg([false, x.message]); }
   }
   return (
-    <div className="mx-auto max-w-md px-6 py-12 fade-in">
+    <div className="mx-auto max-w-md px-6 py-12">
       <h1 className="text-2xl font-semibold text-white">Settings</h1>
       <form onSubmit={save} className="card mt-6 space-y-3 p-6">
         <div className="label">Change password</div>

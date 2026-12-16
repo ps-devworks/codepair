@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { api, ago, cx, go } from "../api";
+import { Segmented, stagger } from "../motion";
 
 const MODES = [
   { mode: "solo", title: "Practice", sub: "Pick from 41 problems and solve at your own pace, with hints when you need them.", icon: "◇", accent: "from-fuchsia-500/20" },
@@ -36,13 +37,13 @@ export default function Lobby() {
   if (!d) return <div className="p-10 text-zinc-500">Loading…</div>;
   const winRate = d.me.duels ? Math.round((d.me.wins / d.me.duels) * 100) : null;
   return (
-    <div className="mx-auto max-w-6xl px-5 py-10 sm:px-8 fade-in">
+    <div className="mx-auto max-w-6xl px-5 py-10 sm:px-8">
       <div className="flex flex-wrap items-end justify-between gap-6">
-        <div>
+        <div className="slide-right">
           <div className="label">Welcome back</div>
           <h1 className="mt-1 text-3xl font-semibold tracking-tight text-white">{d.me.name}</h1>
         </div>
-        <div className="flex gap-3">
+        <div className="slide-left flex gap-3">
           <Stat label="Rating" value={d.me.rating} accent />
           <Stat label="Duels" value={d.me.duels} />
           <Stat label="Win rate" value={winRate == null ? "–" : `${winRate}%`} />
@@ -50,9 +51,9 @@ export default function Lobby() {
       </div>
 
       <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
-        {MODES.map((m) => (
-          <button key={m.mode} onClick={() => (m.mode === "solo" ? go("#/problems") : setModal(m.mode))}
-            className={cx("card card-hover group relative flex flex-col items-start justify-start overflow-hidden p-5 text-left")}>
+        {MODES.map((m, i) => (
+          <button key={m.mode} style={stagger(i + 1, 70)} onClick={() => (m.mode === "solo" ? go("#/problems") : setModal(m.mode))}
+            className={cx("slide-up card card-hover group relative flex flex-col items-start justify-start overflow-hidden p-5 text-left")}>
             <div className={cx("pointer-events-none absolute -right-10 -top-10 h-32 w-32 rounded-full bg-gradient-to-br to-transparent blur-2xl", m.accent)} />
             <div className="text-2xl text-zinc-400 transition group-hover:text-violet-300">{m.icon}</div>
             <div className="mt-6 font-medium text-white">{m.title}</div>
@@ -67,14 +68,14 @@ export default function Lobby() {
             <section>
               <h2 className="label mb-3">Live now</h2>
               <div className="grid gap-3 sm:grid-cols-2">
-                {d.live_duels.map((x: any) => (
-                  <a key={x.id} href={`#/room/${x.id}`} className="card card-hover flex items-center justify-between p-4">
+                {d.live_duels.map((x: any, i: number) => (
+                  <a key={x.id} href={`#/room/${x.id}`} style={stagger(i + 4, 50)} className="slide-up card card-hover flex items-center justify-between p-4">
                     <div><div className="text-sm text-white">{x.players.join(" vs ")}</div><div className="text-xs text-zinc-500">{x.problem}</div></div>
                     <span className="flex items-center gap-1.5 text-xs text-emerald-300"><span className="h-1.5 w-1.5 animate-pulse rounded-full bg-emerald-400" />watch</span>
                   </a>
                 ))}
-                {d.contests.map((x: any) => (
-                  <a key={x.id} href={`#/room/${x.id}`} className="card card-hover flex items-center justify-between p-4">
+                {d.contests.map((x: any, i: number) => (
+                  <a key={x.id} href={`#/room/${x.id}`} style={stagger(i + 5, 50)} className="slide-up card card-hover flex items-center justify-between p-4">
                     <div><div className="text-sm text-white">{x.title}</div><div className="text-xs text-zinc-500">by {x.host} · {x.problems} problems · {x.n} joined</div></div>
                     <span className={cx("chip", x.status === "live" ? "text-emerald-300" : "text-amber-300")}>{x.status === "live" ? "running" : "open"}</span>
                   </a>
@@ -85,9 +86,9 @@ export default function Lobby() {
           <section>
             <h2 className="label mb-3">Your sessions</h2>
             <div className="card divide-y divide-white/5">
-              {d.rooms.map((r: any) => (
-                <a key={r.id} href={r.status === "ended" && r.mode !== "contest" ? `#/replay/${r.id}` : `#/room/${r.id}`}
-                  className="flex items-center gap-4 px-5 py-3.5 transition hover:bg-white/[0.03]">
+              {d.rooms.map((r: any, i: number) => (
+                <a key={r.id} style={stagger(i + 6, 40)} href={r.status === "ended" && r.mode !== "contest" ? `#/replay/${r.id}` : `#/room/${r.id}`}
+                  className="slide-up flex items-center gap-4 px-5 py-3.5 transition hover:bg-white/[0.03]">
                   <span className="w-24 text-xs capitalize text-zinc-500">{r.mode === "practice" ? "mock" : r.mode === "solo" ? "practice" : r.mode}</span>
                   <div className="min-w-0 flex-1"><div className="truncate text-sm text-zinc-100">{r.title}</div><div className="truncate text-xs text-zinc-500">{r.problems.join(" · ")}</div></div>
                   <span className={cx("chip", r.status === "live" ? "text-emerald-300" : r.status === "waiting" ? "text-amber-300" : "text-zinc-400")}>
@@ -99,7 +100,7 @@ export default function Lobby() {
             </div>
           </section>
         </div>
-        <aside>
+        <aside style={{ "--d": "300ms" } as any} className="slide-left">
           <h2 className="label mb-3">Ladder</h2>
           <div className="card p-2">
             {ladder.slice(0, 10).map((u, i) => (
@@ -117,8 +118,8 @@ export default function Lobby() {
       {modal && modal !== "duel" && <CreateRoom mode={modal} problems={d.problems} onClose={() => setModal(null)} />}
       {modal === "duel" && <DuelModal problems={d.problems} onClose={() => setModal(null)} onQuick={() => { setModal(null); quickMatch(); }} />}
       {queue && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-sm">
-          <div className="card glow w-96 p-8 text-center fade-in">
+        <div className="backdrop-in fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-sm">
+          <div className="card glow pop-in w-96 p-8 text-center">
             <div className="mx-auto h-14 w-14 animate-spin rounded-full border-2 border-white/10 border-t-violet-400" />
             <div className="mt-6 text-lg font-medium text-white">Finding an opponent…</div>
             <div className="mt-1 text-sm text-zinc-400">{queue.waited_s || 0}s · {queue.in_queue || 1} in queue · ±{queue.window || 100} rating</div>
@@ -141,8 +142,8 @@ function Stat({ label, value, accent }: { label: string; value: any; accent?: bo
 
 function Modal({ title, children, onClose }: { title: string; children: any; onClose: () => void }) {
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4 backdrop-blur-sm" onMouseDown={onClose}>
-      <div className="card glow w-full max-w-lg bg-[#111113] p-6 fade-in" onMouseDown={(e) => e.stopPropagation()}>
+    <div className="backdrop-in fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4 backdrop-blur-sm" onMouseDown={onClose}>
+      <div className="card glow pop-in w-full max-w-lg bg-[#111113] p-6" onMouseDown={(e) => e.stopPropagation()}>
         <div className="mb-5 flex items-center justify-between"><h3 className="text-lg font-medium text-white">{title}</h3>
           <button onClick={onClose} className="text-zinc-500 hover:text-white">✕</button></div>
         {children}
@@ -160,9 +161,7 @@ function ProblemPick({ problems, value, onChange, multi }: { problems: any[]; va
     <div>
     <div className="mb-2 flex gap-2">
       <input className="input !py-1.5" placeholder="Search" value={q} onChange={(e) => setQ(e.target.value)} />
-      <div className="flex shrink-0 rounded-lg border border-white/10 bg-white/[0.02] p-0.5 text-xs">
-        {["All", "Easy", "Medium", "Hard"].map((l) => <button key={l} onClick={() => setLvl(l)} className={cx("rounded-md px-2", lvl === l ? "bg-white/10 text-white" : "text-zinc-500")}>{l}</button>)}
-      </div>
+      <Segmented size="sm" options={["All", "Easy", "Medium", "Hard"].map((l) => [l, l])} value={lvl} onChange={setLvl} />
     </div>
     {multi && value.length > 0 && <div className="mb-2 text-xs text-zinc-500">{value.length} selected</div>}
     <div className="grid max-h-64 gap-1.5 overflow-y-auto scroll-thin pr-1">
@@ -184,11 +183,7 @@ function ProblemPick({ problems, value, onChange, multi }: { problems: any[]; va
 
 function LangPick({ value, onChange }: { value: string; onChange: (v: string) => void }) {
   return (
-    <div className="grid grid-cols-3 gap-1 rounded-lg border border-white/10 bg-white/[0.02] p-1 text-sm">
-      {[["python", "Python"], ["cpp", "C++"], ["c", "C"]].map(([k, n]) => (
-        <button key={k} onClick={() => onChange(k)} className={cx("rounded-md py-1.5", value === k ? "bg-white/10 text-white" : "text-zinc-400")}>{n}</button>
-      ))}
-    </div>
+    <Segmented options={[["python", "Python"], ["cpp", "C++"], ["c", "C"]]} value={value} onChange={onChange} />
   );
 }
 

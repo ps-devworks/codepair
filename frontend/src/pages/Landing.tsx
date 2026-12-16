@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { api, auth, cx, go, setMe } from "../api";
 import { DIFF } from "./Problems";
+import { Reveal } from "../motion";
 
 const CODE = [
   [["k", "def "], ["f", "pair_sum"], ["", "(a, t):"]],
@@ -24,17 +25,28 @@ export default function Landing() {
     <div className="relative overflow-hidden">
       <div className="pointer-events-none absolute left-1/2 top-0 h-[560px] w-[900px] -translate-x-1/2 rounded-full bg-violet-600/15 blur-[140px]" />
       <section className="relative mx-auto grid max-w-6xl items-center gap-14 px-5 pb-20 pt-16 sm:px-8 lg:grid-cols-[1.05fr_1fr] lg:pt-24">
-        <div className="fade-in">
-          <span className="chip text-violet-200"><span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />{stats ? `${stats.live_now} live sessions right now` : "Live coding, together"}</span>
-          <h1 className="mt-6 text-5xl font-semibold leading-[1.04] tracking-tight text-white sm:text-6xl">Code together.<br /><span className="text-zinc-500">Interview, practise, compete.</span></h1>
-          <p className="mt-6 max-w-lg text-[17px] leading-relaxed text-zinc-400">A shared editor where two people type at once, code that runs in a secure sandbox, and a replay of every keystroke. Use it for interviews, mock practice with friends, or rated 1v1 duels.</p>
-          <div className="mt-8 flex flex-wrap gap-3">
+        <div>
+          <span className="chip slide-up text-violet-200"><span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />{stats ? `${stats.live_now} live sessions right now` : "Live coding, together"}</span>
+          <h1 style={{ "--d": "90ms" } as any} className="slide-up mt-6 text-5xl font-semibold leading-[1.04] tracking-tight text-white sm:text-6xl">Code together.<br /><span className="text-zinc-500">Interview, practise, compete.</span></h1>
+          <p style={{ "--d": "200ms" } as any} className="slide-up mt-6 max-w-lg text-[17px] leading-relaxed text-zinc-400">A shared editor where two people type at once, code that runs in a secure sandbox, and a replay of every keystroke. Use it for interviews, mock practice with friends, or rated 1v1 duels.</p>
+          <div style={{ "--d": "300ms" } as any} className="slide-up mt-8 flex flex-wrap gap-3">
             <a href="#/signup" className="btn btn-primary !px-5 !py-2.5">Start free</a>
             <a href="#/problems" className="btn btn-ghost !px-5 !py-2.5">Browse {stats?.problems || 41} problems</a>
           </div>
         </div>
-        <EditorMock />
+        <div style={{ "--d": "250ms" } as any} className="slide-left"><EditorMock /></div>
       </section>
+
+      {probs.length > 0 && (
+        <div className="marquee relative -mt-6 mb-16 overflow-hidden py-2">
+          <div className="marquee-track gap-3">
+            {[...probs, ...probs].map((p: any, i: number) => (
+              <a key={i} href={`#/problem/${p.id}`} className="chip shrink-0 !px-3 !py-1.5 !text-[13px] text-zinc-400 transition hover:border-violet-400/40 hover:text-white">
+                <span className={cx("h-1.5 w-1.5 rounded-full", { Easy: "bg-emerald-400", Medium: "bg-amber-400", Hard: "bg-rose-400" }[p.difficulty as string])} />{p.title}</a>
+            ))}
+          </div>
+        </div>
+      )}
 
       <section className="relative mx-auto max-w-6xl px-5 sm:px-8">
         <div className="grid gap-4 md:grid-cols-3">
@@ -42,28 +54,30 @@ export default function Landing() {
             ["Interview", "Run a real coding interview. Private notes, hints you reveal one at a time, a scorecard, and a replay that shows thinking pauses and pastes.", "◎"],
             ["Practice", "Solve alone at your own pace, or pair up with a friend for a mock interview and rate each other afterwards.", "⇄"],
             ["Compete", "Quick-match a 1v1 duel near your rating, or host a contest for your class or club with a live leaderboard.", "⚔"],
-          ].map(([t, s, i]) => (
-            <div key={t} className="card p-6"><div className="text-2xl text-violet-300">{i}</div><div className="mt-5 text-lg font-medium text-white">{t}</div><p className="mt-2 text-sm leading-relaxed text-zinc-400">{s}</p></div>
+          ].map(([t, s, i], k) => (
+            <Reveal key={t} delay={k * 110} className="card card-hover p-6"><div className="text-2xl text-violet-300">{i}</div><div className="mt-5 text-lg font-medium text-white">{t}</div><p className="mt-2 text-sm leading-relaxed text-zinc-400">{s}</p></Reveal>
           ))}
         </div>
       </section>
 
       <section className="relative mx-auto mt-20 max-w-6xl px-5 sm:px-8">
-        <div className="grid gap-px overflow-hidden rounded-2xl border border-white/[0.07] bg-white/[0.07] sm:grid-cols-4">
+        <Reveal className="grid gap-px overflow-hidden rounded-2xl border border-white/[0.07] bg-white/[0.07] sm:grid-cols-4">
           {[["Problems", stats?.problems], ["Coders", stats?.users], ["Duels played", stats?.duels], ["Submissions judged", stats?.submissions]].map(([l, v]) => (
             <div key={l} className="bg-[#0c0c0e] px-6 py-6"><div className="font-mono text-3xl text-white">{v ?? "–"}</div><div className="mt-1 text-sm text-zinc-500">{l}</div></div>
           ))}
-        </div>
+        </Reveal>
       </section>
 
       <section className="relative mx-auto mt-20 max-w-6xl px-5 sm:px-8">
-        <div className="flex items-end justify-between"><h2 className="text-2xl font-semibold tracking-tight text-white">Start with a problem</h2><a href="#/problems" className="text-sm text-violet-300 hover:text-violet-200">See all →</a></div>
+        <Reveal className="flex items-end justify-between"><h2 className="text-2xl font-semibold tracking-tight text-white">Start with a problem</h2><a href="#/problems" className="text-sm text-violet-300 hover:text-violet-200">See all →</a></Reveal>
         <div className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-          {pick.map((p: any) => (
-            <a key={p.id} href={`#/problem/${p.id}`} className="card card-hover p-5">
-              <div className="flex items-center justify-between"><span className="text-white">{p.title}</span><span className={cx("text-xs", DIFF[p.difficulty])}>{p.difficulty}</span></div>
-              <div className="mt-2 text-xs text-zinc-500">{p.tags.join(" · ")} · ~{p.minutes} min</div>
-            </a>
+          {pick.map((p: any, k: number) => (
+            <Reveal key={p.id} delay={(k % 3) * 90 + Math.floor(k / 3) * 60}>
+              <a href={`#/problem/${p.id}`} className="card card-hover block p-5">
+                <div className="flex items-center justify-between"><span className="text-white">{p.title}</span><span className={cx("text-xs", DIFF[p.difficulty])}>{p.difficulty}</span></div>
+                <div className="mt-2 text-xs text-zinc-500">{p.tags.join(" · ")} · ~{p.minutes} min</div>
+              </a>
+            </Reveal>
           ))}
         </div>
       </section>
@@ -72,8 +86,8 @@ export default function Landing() {
         <div className="grid gap-8 md:grid-cols-3">
           {[["Real sandbox", "Code runs in isolated Linux namespaces with no network, as an unprivileged user, under strict CPU, memory and output limits."],
             ["Fair tests", "Every problem has 12 hidden tests, and every reference solution is checked against a brute force before it goes live."],
-            ["Honest contests", "A copy checker compares code structure, so renaming variables or adding comments doesn't hide copying."]].map(([t, s]) => (
-            <div key={t}><div className="text-white">{t}</div><p className="mt-2 text-sm leading-relaxed text-zinc-500">{s}</p></div>
+            ["Honest contests", "A copy checker compares code structure, so renaming variables or adding comments doesn't hide copying."]].map(([t, s], k) => (
+            <Reveal key={t} delay={k * 110}><div className="text-white">{t}</div><p className="mt-2 text-sm leading-relaxed text-zinc-500">{s}</p></Reveal>
           ))}
         </div>
       </section>
@@ -136,7 +150,7 @@ export function AuthPage({ mode, onDone }: { mode: "login" | "signup"; onDone: (
   return (
     <div className="relative flex min-h-[calc(100vh-56px)] items-center justify-center px-5">
       <div className="pointer-events-none absolute left-1/2 top-1/3 h-[420px] w-[420px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-violet-600/15 blur-[120px]" />
-      <form onSubmit={submit} className="card glow relative w-full max-w-sm space-y-3 bg-[#0f0f11]/80 p-7 fade-in">
+      <form onSubmit={submit} className="card glow pop-in relative w-full max-w-sm space-y-3 bg-[#0f0f11]/80 p-7">
         <h1 className="text-xl font-medium text-white">{mode === "login" ? "Welcome back" : "Create your account"}</h1>
         <p className="!mt-1 text-sm text-zinc-500">{mode === "login" ? "Log in to continue." : "Free. Takes ten seconds."}</p>
         {mode === "signup" && <input className="input" placeholder="Your name" autoComplete="name" value={f.name} onChange={(e) => setF({ ...f, name: e.target.value })} />}

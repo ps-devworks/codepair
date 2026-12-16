@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { api, auth, cx, go } from "../api";
 import { md } from "./Room";
+import { Segmented, stagger } from "../motion";
 
 export const DIFF: Record<string, string> = { Easy: "text-emerald-300", Medium: "text-amber-300", Hard: "text-rose-300" };
 
@@ -30,16 +31,12 @@ export default function Problems() {
           <h1 className="text-3xl font-semibold tracking-tight text-white">Problems</h1>
           <p className="mt-1 text-sm text-zinc-400">{d.problems.length} interview problems, each with hidden tests, hints and a reference solution checked against brute force.</p>
         </div>
-        {auth.token && <div className="card glow px-4 py-3"><div className="label">Solved</div><div className="mt-1 font-mono text-xl text-violet-300">{solved}<span className="text-sm text-zinc-500"> / {d.problems.length}</span></div></div>}
+        {auth.token && <div className="card glow slide-left px-4 py-3"><div className="label">Solved</div><div className="mt-1 font-mono text-xl text-violet-300">{solved}<span className="text-sm text-zinc-500"> / {d.problems.length}</span></div></div>}
       </div>
 
       <div className="mt-8 flex flex-wrap items-center gap-3">
         <input className="input !w-64" placeholder="Search problems or topics" value={q} onChange={(e) => setQ(e.target.value)} />
-        <div className="flex rounded-lg border border-white/10 bg-white/[0.02] p-0.5 text-sm">
-          {["All", ...d.levels].map((l: string) => (
-            <button key={l} onClick={() => setLvl(l)} className={cx("rounded-md px-3 py-1.5", lvl === l ? "bg-white/10 text-white" : "text-zinc-400 hover:text-zinc-200")}>{l}</button>
-          ))}
-        </div>
+        <Segmented options={["All", ...d.levels].map((l: string) => [l, l])} value={lvl} onChange={setLvl} />
         <select className="input !w-48" value={tag} onChange={(e) => setTag(e.target.value)}>
           <option value="">All topics</option>
           {tags.map((t) => <option key={t} value={t}>{t}</option>)}
@@ -51,8 +48,8 @@ export default function Problems() {
         <div className="hidden grid-cols-[28px_1fr_220px_90px_90px] gap-4 border-b border-white/5 px-5 py-2.5 text-[11px] uppercase tracking-wider text-zinc-500 md:grid">
           <span /><span>Title</span><span>Topics</span><span>Difficulty</span><span className="text-right">Solved by</span>
         </div>
-        {rows.map((p: any) => (
-          <a key={p.id} href={`#/problem/${p.id}`} className="grid grid-cols-[28px_1fr_auto] items-center gap-4 border-b border-white/[0.04] px-5 py-3 transition last:border-0 hover:bg-white/[0.03] md:grid-cols-[28px_1fr_220px_90px_90px]">
+        {rows.map((p: any, i: number) => (
+          <a key={p.id} href={`#/problem/${p.id}`} style={stagger(i, 28, 16)} className="slide-up grid grid-cols-[28px_1fr_auto] items-center gap-4 border-b border-white/[0.04] px-5 py-3 transition last:border-0 hover:bg-white/[0.03] md:grid-cols-[28px_1fr_220px_90px_90px]">
             <StatusDot status={p.status} />
             <div className="min-w-0"><div className="truncate text-sm text-zinc-100">{p.title}</div><div className="text-xs text-zinc-600 md:hidden">{p.tags.join(" · ")}</div></div>
             <div className="hidden truncate text-xs text-zinc-500 md:block">{p.tags.join(" · ")}</div>
@@ -78,7 +75,7 @@ export function ProblemPage({ id }: { id: string }) {
   if (!p) return <div className="p-10 text-zinc-500">Loading…</div>;
   return (
     <div className="mx-auto grid max-w-6xl gap-10 px-5 py-10 sm:px-8 lg:grid-cols-[1fr_300px] fade-in">
-      <div>
+      <div className="slide-up">
         <a href="#/problems" className="text-sm text-zinc-500 hover:text-white">← All problems</a>
         <div className="mt-4 flex flex-wrap items-center gap-3">
           <h1 className="text-3xl font-semibold tracking-tight text-white">{p.title}</h1>
@@ -99,7 +96,7 @@ export function ProblemPage({ id }: { id: string }) {
           </div>
         ))}
       </div>
-      <aside className="space-y-4 lg:pt-12">
+      <aside style={{ "--d": "120ms" } as any} className="slide-left space-y-4 lg:pt-12">
         <div className="card glow p-5">
           <button onClick={() => start("solo")} className="btn btn-primary w-full !py-2.5">{auth.token ? "Solve it" : "Sign up to solve"}</button>
           <p className="mt-2 text-center text-xs text-zinc-500">Untimed · Python, C or C++ · hints when you want them</p>
